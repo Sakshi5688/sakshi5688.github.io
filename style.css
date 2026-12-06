@@ -24,6 +24,9 @@
     --gutter: clamp(16px, 5vw, 48px);
     --max: 1200px;
     --radius: 14px;
+
+    --section-pt: clamp(56px, 7vw, 88px);   /* space inside each section */
+    --scroll-gap: 36px;                      /* space left under the navbar after clicking a link */
 }
 
 
@@ -72,6 +75,11 @@ ul {
 }
 
 section {
+    /* cancels most of the section's top padding so the heading lands just below the navbar */
+    scroll-margin-top: calc(var(--nav-h) + var(--scroll-gap) - var(--section-pt));
+}
+
+.hero {
     scroll-margin-top: var(--nav-h);
 }
 
@@ -95,7 +103,7 @@ body.menu-open {
 }
 
 .section {
-    padding: clamp(64px, 10vw, 110px) 0;
+    padding: var(--section-pt) 0;
     background: var(--bg);
 }
 
